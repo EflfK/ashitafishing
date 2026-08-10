@@ -6,9 +6,8 @@ LuAshitacast. It does not automate fishing: every Cast click issues exactly one
 
 ## Behavior
 
-- Fishing off: displays one compact two-line `Fishing / Off` button.
-- Click `Fish`: equips the remembered owned rod and bait/lure through
-  `/lac fwd fishon <rod-id> <bait-id>` and expands the window.
+- Fishing off: renders no persistent window. Use an AshitaBars button or
+  `/afishing toggle` to equip the remembered setup and open the panel.
 - Fishing on: displays a compact FFXI-style panel with `Fishing / On`, the
   latest catch and feeling icons, and `Cast` on top. Rod and Bait/Lure
   selectors sit directly below without duplicate labels or counts.
@@ -18,8 +17,8 @@ LuAshitacast. It does not automate fishing: every Cast click issues exactly one
 - While Fishing is on, AshitaBars temporarily shows `Cast` on Main button 2
   and binds `2` to it by default. The original button and bind return when
   Fishing is turned off.
-- Click `Fish ON`: calls `fishoff`, restores normal LuAshitacast gear, and
-  collapses the window.
+- Click `Fishing On`: calls `fishoff`, restores normal LuAshitacast gear, and
+  hides the window.
 - Catch messages update the latest-catch tile with the caught item's real game
   icon. Hover it for the item name and description.
 - Fishing feeling messages select a distinct colored status icon. Hover it for
@@ -98,8 +97,9 @@ into the standalone state file.
 /afishing status
 ```
 
-Use `/afishing move` to show a title bar and reposition the window, followed by
-`/afishing lock` to save and return to the compact frameless display.
+Use `/afishing move` to reveal a movable title-bar window even while fishing is
+off, followed by `/afishing lock` to save and return to the active-only
+frameless display. The default position is directly above a bottom-left map.
 
 ## Install
 

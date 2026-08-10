@@ -23,6 +23,7 @@ foreach ($needle in @(
     "('/lac fwd fishbait %d')",
     "queue_command('/fish')",
     "'Fishing\nOn'",
+    'if (not state.active and not state.unlocked) then',
     "'Fishing setup'",
     'render_catch_icon()',
     'render_feeling_icon()',
@@ -69,7 +70,7 @@ if ($lua.Contains('if (e.blocked or e.injected == true)')) {
     throw 'Fishing messages must not be discarded merely because a replacement chat addon blocked native display.'
 }
 
-foreach ($needle in @('one `/fish` command', '`Fishing / Off`', '`Fishing / On`', 'latest-catch tile', 'decimal progress', 'runtime overlay only', 'Local catch catalog', '`/afishing catches`', '`/afishing cast`', '`/afishing move`')) {
+foreach ($needle in @('one `/fish` command', 'Fishing off: renders no persistent window', '`Fishing / On`', 'latest-catch tile', 'decimal progress', 'runtime overlay only', 'Local catch catalog', '`/afishing catches`', '`/afishing cast`', '`/afishing move`')) {
     if (-not $readmeText.Contains($needle)) {
         throw "Expected documentation not found: $needle"
     }
